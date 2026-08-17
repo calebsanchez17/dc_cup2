@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Semifinal Free Fire Esports - Grupos A y B"
+    >
+
+    <title>DC CUP | Semifinal</title>
+
+
+    <!-- GOOGLE FONTS -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- CSS -->
+
+    <link
+        rel="stylesheet"
+        href="semi.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         FONDO
+    ========================== -->
+
+    <div class="bg-grid"></div>
+
+    <div class="red-light light-a"></div>
+
+    <div class="red-light light-b"></div>
+
+
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header class="topbar">
+
+
+        <a
+            class="brand"
+            href="index.html"
+        >
+
+            <span class="brand-mark">
+                FF
+            </span>
+
+
+            <span>
+
+                <strong>
+                    FREE FIRE
+                </strong>
+
+                <small>
+                    DC CUP
+                </small>
+
+            </span>
+
+        </a>
+
+
+
+        <nav>
+
+            <a href="index.html">
+                INICIO
+            </a>
+
+            <a
+                href="semi.html"
+                class="active"
+            >
+                SEMIFINAL
+            </a>
+
+            <a
+                href="#"
+                class="disabled"
+            >
+                FINAL
+            </a>
+
+        </nav>
+
+
+
+        <div class="live-badge">
+
+            <i></i>
+
+            SEMIFINAL · 24 EQUIPOS
+
+        </div>
+
+    </header>
+
+
+
+    <main class="container">
+
+
+
+        <!-- =========================
+             TITULO
+        ========================== -->
+
+        <section class="title-section">
+
+
+            <div>
+
+                <p class="kicker">
+
+                    <span></span>
+
+                    2DA EDICIÓN · 2026
+
+                </p>
+
+
+                <h1>
+
+                    SEMIFINAL
+
+                    <b>
+                        GENERAL
+                    </b>
+
+                </h1>
+
+
+                <p class="subtitle">
+
+                    GRUPO A · 12 EQUIPOS
+
+                    &nbsp;|&nbsp;
+
+                    GRUPO B · 12 EQUIPOS
+
+                    &nbsp;|&nbsp;
+
+                    TOP 6 POR GRUPO
+
+                </p>
+
+            </div>
+
+
+
+            <div class="round-box">
+
+                <span>
+                    JORNADA
+                </span>
+
+                <strong>
+                    02
+                </strong>
+
+                <small>
+                    EN VIVO
+                </small>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             FORMATO
+        ========================== -->
+
+        <section class="format-banner">
+
+
+            <div class="format-number">
+                24
+            </div>
+
+
+            <div class="format-copy">
+
+                <span>
+                    FORMATO DE SEMIFINAL
+                </span>
+
+
+                <h2>
+
+                    12 + 12
+
+                    <b>
+                        →
+                    </b>
+
+                    6 + 6
+
+                </h2>
+
+
+                <p>
+                    Los 6 mejores equipos de cada grupo avanzan a la GRAN FINAL.
+                </p>
+
+            </div>
+
+
+            <div class="qualification-badge">
+
+                <strong>
+                    12
+                </strong>
+
+                <span>
+                    CLASIFICADOS
+                </span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             BOTONES GRUPOS
+        ========================== -->
+
+        <section class="group-selector">
+
+
+            <button
+                type="button"
+                class="group-button active"
+                data-group="A"
+            >
+
+                <span class="group-number">
+                    A
+                </span>
+
+
+                <span class="group-copy">
+
+                    <small>
+                        GRUPO
+                    </small>
+
+                    <strong>
+                        GRUPO A
+                    </strong>
+
+                </span>
+
+
+                <span class="group-count">
+                    12 EQUIPOS
+                </span>
+
+
+                <span class="group-arrow">
+                    →
+                </span>
+
+            </button>
+
+
+
+            <button
+                type="button"
+                class="group-button"
+                data-group="B"
+            >
+
+                <span class="group-number">
+                    B
+                </span>
+
+
+                <span class="group-copy">
+
+                    <small>
+                        GRUPO
+                    </small>
+
+                    <strong>
+                        GRUPO B
+                    </strong>
+
+                </span>
+
+
+                <span class="group-count">
+                    12 EQUIPOS
+                </span>
+
+
+                <span class="group-arrow">
+                    →
+                </span>
+
+            </button>
+
+        </section>
+
+
+
+        <!-- =========================
+             TITULO DEL GRUPO
+        ========================== -->
+
+        <section class="group-heading">
+
+
+            <div>
+
+                <p class="kicker">
+
+                    <span></span>
+
+                    CLASIFICACIÓN DEL GRUPO
+
+                </p>
+
+
+                <!-- VACIO: LO LLENA semi.js -->
+
+                <h2 id="groupTitle"></h2>
+
+
+                <!-- VACIO: LO LLENA semi.js -->
+
+                <p id="groupSubtitle"></p>
+
+            </div>
+
+
+
+            <div class="qualified-counter">
+
+                <strong>
+                    TOP 6
+                </strong>
+
+                <span>
+                    CLASIFICAN
+                </span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             EQUIPO LIDER
+        ========================== -->
+
+        <section class="leader-card">
+
+
+            <div class="leader-rank">
+                #01
+            </div>
+
+
+            <!-- EL LOGO LO PONE semi.js -->
+
+            <div
+                id="leaderLogo"
+                class="leader-logo"
+            ></div>
+
+
+            <div class="leader-info">
+
+
+                <span>
+                    EN LA CIMA DEL GRUPO
+                </span>
+
+
+                <!-- LO PONE semi.js -->
+
+                <h2 id="leaderName"></h2>
+
+
+
+                <div class="leader-stats">
+
+
+                    <span>
+
+                        <b id="leaderBooyah"></b>
+
+                        BOOYAH
+
+                    </span>
+
+
+
+                    <span>
+
+                        <b id="leaderKills"></b>
+
+                        KILLS
+
+                    </span>
+
+
+
+                    <span>
+
+                        <b id="leaderPoints"></b>
+
+                        PUNTOS
+
+                    </span>
+
+
+                </div>
+
+            </div>
+
+
+
+            <div class="leader-crown">
+                ♛
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             TABLA
+        ========================== -->
+
+        <section class="table-panel">
+
+
+            <div class="table-head">
+
+
+                <div>
+
+                    <p class="kicker">
+
+                        <span></span>
+
+                        TABLA DE POSICIONES
+
+                    </p>
+
+
+                    <!-- LO PONE semi.js -->
+
+                    <h2 id="tableTitle"></h2>
+
+                </div>
+
+
+
+                <div class="table-tools">
+
+
+                    <span class="legend">
+
+                        <i></i>
+
+                        CLASIFICADO
+
+                    </span>
+
+
+                    <span class="legend danger">
+
+                        <i></i>
+
+                        ELIMINADO
+
+                    </span>
+
+
+                </div>
+
+            </div>
+
+
+
+            <div class="standings-wrap">
+
+
+                <div class="standings-head">
+
+
+                    <span>
+                        RANK
+                    </span>
+
+
+                    <span>
+                        EQUIPO
+                    </span>
+
+
+                    <span>
+                        BOOYAH
+                    </span>
+
+
+                    <span>
+                        JUEGOS
+                    </span>
+
+
+                    <span>
+                        KILLS
+                    </span>
+
+
+                    <span>
+                        PUNTOS
+                    </span>
+
+
+                </div>
+
+
+
+                <!--
+                    IMPORTANTE:
+                    La tabla completa la crea semi.js
+                -->
+
+                <div id="standings"></div>
+
+            </div>
+
+
+
+            <p class="table-note">
+
+                <strong>
+                    CLASIFICACIÓN:
+                </strong>
+
+                los puestos #01 al #06 avanzan a la gran final.
+
+                Los puestos #07 al #12 quedan eliminados.
+
+            </p>
+
+        </section>
+
+
+
+        <!-- =========================
+             CAMINO A LA FINAL
+        ========================== -->
+
+        <section class="qualification-track">
+
+
+            <div class="track-title">
+
+                <span>
+                    CAMINO A LA FINAL
+                </span>
+
+                <strong>
+                    12 EQUIPOS
+                </strong>
+
+            </div>
+
+
+
+            <div class="track">
+
+
+                <div class="track-side">
+
+                    <b>
+                        GRUPO A
+                    </b>
+
+                    <span>
+                        6 CLASIFICAN
+                    </span>
+
+                </div>
+
+
+
+                <div class="track-line">
+
+                    <span class="line-fill"></span>
+
+                    <span class="track-dot d1"></span>
+
+                    <span class="track-dot d2"></span>
+
+                    <span class="track-dot d3"></span>
+
+                </div>
+
+
+
+                <div class="track-final">
+                    FINAL
+                </div>
+
+
+
+                <div class="track-line reverse">
+
+                    <span class="line-fill"></span>
+
+                    <span class="track-dot d1"></span>
+
+                    <span class="track-dot d2"></span>
+
+                    <span class="track-dot d3"></span>
+
+                </div>
+
+
+
+                <div class="track-side right">
+
+                    <b>
+                        GRUPO B
+                    </b>
+
+                    <span>
+                        6 CLASIFICAN
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="footer">
+
+        <span>
+            DC CUP 2DA EDICIÓN
+        </span>
+
+
+        <span>
+            SEMIFINAL · 24 EQUIPOS
+        </span>
+
+
+        <a href="index.html">
+            VOLVER AL INICIO ↑
+        </a>
+
+    </footer>
+
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script src="semi.js"></script>
+
+</body>
+
+</html>

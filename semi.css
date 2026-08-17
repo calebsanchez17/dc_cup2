@@ -1,0 +1,2317 @@
+:root {
+
+    --red: #e20b19;
+
+    --red2: #ff2938;
+
+    --red-soft: rgba(226, 11, 25, .13);
+
+    --black: #060608;
+
+    --panel: rgba(16, 16, 20, .94);
+
+    --line: rgba(255, 255, 255, .10);
+
+    --text: #f4f4f5;
+
+    --muted: #85858d;
+}
+
+
+/* =========================================
+   RESET
+========================================= */
+
+* {
+
+    box-sizing: border-box;
+
+    margin: 0;
+
+    padding: 0;
+}
+
+
+body {
+
+    min-height: 100vh;
+
+    color: var(--text);
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(226, 11, 25, .10),
+            transparent 33%
+        ),
+        #060608;
+
+    font-family: Inter, sans-serif;
+
+    overflow-x: hidden;
+}
+
+
+a {
+
+    color: inherit;
+
+    text-decoration: none;
+}
+
+
+button {
+
+    font: inherit;
+}
+
+
+/* =========================================
+   FONDO
+========================================= */
+
+.bg-grid {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: -2;
+
+    opacity: .28;
+
+    background-image:
+
+        linear-gradient(
+            rgba(255,255,255,.028) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.028) 1px,
+            transparent 1px
+        );
+
+    background-size: 42px 42px;
+
+    mask-image:
+        linear-gradient(
+            to bottom,
+            black,
+            transparent 94%
+        );
+}
+
+
+.bg-grid::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        linear-gradient(
+            110deg,
+            transparent 0 42%,
+            rgba(226,11,25,.08) 50%,
+            transparent 58%
+        ),
+
+        radial-gradient(
+            circle at 50% 20%,
+            rgba(226,11,25,.18),
+            transparent 38%
+        );
+}
+
+
+.red-light {
+
+    position: fixed;
+
+    width: 500px;
+
+    height: 500px;
+
+    border-radius: 50%;
+
+    filter: blur(130px);
+
+    z-index: -1;
+
+    pointer-events: none;
+}
+
+
+.light-a {
+
+    background:
+        rgba(226,11,25,.12);
+
+    top: -250px;
+
+    left: -200px;
+}
+
+
+.light-b {
+
+    background:
+        rgba(226,11,25,.08);
+
+    right: -250px;
+
+    bottom: 5%;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.topbar {
+
+    height: 84px;
+
+    width:
+        min(
+            1320px,
+            calc(100% - 44px)
+        );
+
+    margin: auto;
+
+    border-bottom:
+        1px solid var(--line);
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 45px;
+}
+
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    margin-right: auto;
+}
+
+
+.brand-mark {
+
+    width: 41px;
+
+    height: 41px;
+
+    display: grid;
+
+    place-items: center;
+
+    background:
+        var(--red);
+
+    clip-path:
+        polygon(
+            0 0,
+            100% 0,
+            88% 100%,
+            0 100%
+        );
+
+    font:
+        900 20px
+        "Barlow Condensed";
+}
+
+
+.brand strong,
+.brand small {
+
+    display: block;
+}
+
+
+.brand strong {
+
+    font:
+        800 17px
+        "Barlow Condensed";
+}
+
+
+.brand small {
+
+    color: #66666e;
+
+    font-size: 7px;
+
+    letter-spacing: .3em;
+
+    margin-top: 2px;
+}
+
+
+nav {
+
+    display: flex;
+
+    gap: 26px;
+
+    height: 100%;
+
+    align-items: center;
+}
+
+
+nav a {
+
+    position: relative;
+
+    color: #74747c;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: .18em;
+}
+
+
+nav a.active {
+
+    color: white;
+}
+
+
+nav a.active::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    right: 0;
+
+    bottom: -32px;
+
+    height: 2px;
+
+    background:
+        var(--red);
+
+    box-shadow:
+        0 0 12px var(--red);
+}
+
+
+nav a.disabled {
+
+    opacity: .35;
+
+    cursor: not-allowed;
+}
+
+
+.live-badge {
+
+    padding:
+        9px 12px;
+
+    border:
+        1px solid
+        rgba(226,11,25,.35);
+
+    background:
+        rgba(226,11,25,.06);
+
+    color:
+        #b8b8be;
+
+    font-size: 8px;
+
+    font-weight: 800;
+
+    letter-spacing: .14em;
+}
+
+
+.live-badge i {
+
+    display: inline-block;
+
+    width: 6px;
+
+    height: 6px;
+
+    border-radius: 50%;
+
+    background:
+        var(--red);
+
+    margin-right: 7px;
+
+    box-shadow:
+        0 0 10px var(--red);
+}
+
+
+/* =========================================
+   CONTAINER
+========================================= */
+
+.container {
+
+    width:
+        min(
+            1200px,
+            calc(100% - 44px)
+        );
+
+    margin:
+        auto;
+}
+
+
+/* =========================================
+   TITULO
+========================================= */
+
+.title-section {
+
+    min-height: 205px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding-top: 25px;
+}
+
+
+.kicker {
+
+    color:
+        #73737a;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: .29em;
+}
+
+
+.kicker span {
+
+    width: 27px;
+
+    height: 2px;
+
+    display: inline-block;
+
+    background:
+        var(--red);
+
+    margin-right: 9px;
+
+    vertical-align: middle;
+}
+
+
+.title-section h1 {
+
+    margin:
+        9px 0 4px;
+
+    font:
+        900
+        clamp(52px, 7vw, 90px)/.88
+        "Barlow Condensed";
+
+    letter-spacing: -.01em;
+
+    transform:
+        skew(-5deg);
+}
+
+
+.title-section h1 b {
+
+    color:
+        var(--red);
+}
+
+
+.subtitle {
+
+    color:
+        #66666d;
+
+    font-size: 9px;
+
+    letter-spacing: .15em;
+
+    font-weight: 700;
+}
+
+
+.round-box {
+
+    min-width: 130px;
+
+    text-align: center;
+
+    padding: 15px;
+
+    border:
+        1px solid
+        var(--line);
+
+    background:
+        rgba(255,255,255,.025);
+}
+
+
+.round-box span,
+.round-box small {
+
+    display: block;
+
+    color:
+        #696970;
+
+    font-size: 8px;
+
+    font-weight: 800;
+
+    letter-spacing: .18em;
+}
+
+
+.round-box strong {
+
+    display: block;
+
+    font:
+        900 55px/.9
+        "Barlow Condensed";
+
+    color:
+        var(--red);
+
+    margin:
+        6px 0;
+}
+
+
+/* =========================================
+   FORMATO
+========================================= */
+
+.format-banner {
+
+    min-height: 110px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 24px;
+
+    padding:
+        18px 25px;
+
+    border:
+        1px solid
+        rgba(226,11,25,.32);
+
+    background:
+
+        linear-gradient(
+            100deg,
+            rgba(226,11,25,.12),
+            rgba(255,255,255,.018) 52%,
+            rgba(226,11,25,.04)
+        ),
+
+        #111114;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+.format-banner::after {
+
+    content:
+        "VS";
+
+    position: absolute;
+
+    right: 185px;
+
+    top: -20px;
+
+    color:
+        rgba(255,255,255,.025);
+
+    font:
+        900 150px
+        "Barlow Condensed";
+
+    transform:
+        skew(-10deg);
+}
+
+
+.format-number {
+
+    font:
+        900 72px/.8
+        "Barlow Condensed";
+
+    color:
+        var(--red);
+
+    border-right:
+        1px solid
+        rgba(255,255,255,.1);
+
+    padding-right: 24px;
+}
+
+
+.format-copy {
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+.format-copy > span {
+
+    color:
+        #77777e;
+
+    font-size: 8px;
+
+    font-weight: 800;
+
+    letter-spacing: .25em;
+}
+
+
+.format-copy h2 {
+
+    margin:
+        2px 0;
+
+    font:
+        900 31px
+        "Barlow Condensed";
+}
+
+
+.format-copy h2 b {
+
+    color:
+        var(--red);
+
+    margin:
+        0 7px;
+}
+
+
+.format-copy p {
+
+    color:
+        #66666d;
+
+    font-size: 9px;
+}
+
+
+.qualification-badge {
+
+    margin-left:
+        auto;
+
+    position: relative;
+
+    z-index: 2;
+
+    text-align: center;
+
+    border-left:
+        1px solid
+        rgba(255,255,255,.1);
+
+    padding-left:
+        28px;
+}
+
+
+.qualification-badge strong {
+
+    display: block;
+
+    color: white;
+
+    font:
+        900 34px
+        "Barlow Condensed";
+}
+
+
+.qualification-badge span {
+
+    color:
+        var(--red);
+
+    font-size: 8px;
+
+    font-weight: 900;
+
+    letter-spacing: .18em;
+}
+
+
+/* =========================================
+   GRUPOS
+========================================= */
+
+.group-selector {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 14px;
+
+    margin-top: 24px;
+}
+
+
+.group-button {
+
+    border:
+        1px solid
+        var(--line);
+
+    background:
+
+        linear-gradient(
+            110deg,
+            rgba(255,255,255,.025),
+            rgba(255,255,255,.01)
+        );
+
+    color: white;
+
+    min-height: 92px;
+
+    display: grid;
+
+    grid-template-columns:
+        60px
+        1fr
+        auto
+        35px;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding:
+        14px 20px;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        .3s ease;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+.group-button::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            rgba(226,11,25,.12),
+            transparent 65%
+        );
+
+    opacity: 0;
+
+    transition:
+        .3s;
+}
+
+
+.group-button:hover,
+.group-button.active {
+
+    border-color:
+        rgba(226,11,25,.58);
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 14px 35px
+        rgba(0,0,0,.3);
+}
+
+
+.group-button.active::before {
+
+    opacity: 1;
+}
+
+
+.group-number {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 50px;
+
+    height: 50px;
+
+    display: grid;
+
+    place-items: center;
+
+    border:
+        1px solid
+        rgba(226,11,25,.5);
+
+    background:
+        rgba(226,11,25,.08);
+
+    color:
+        var(--red);
+
+    font:
+        900 32px
+        "Barlow Condensed";
+
+    transform:
+        skew(-5deg);
+}
+
+
+.group-copy {
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+.group-copy small,
+.group-copy strong {
+
+    display: block;
+}
+
+
+.group-copy small {
+
+    color:
+        #66666e;
+
+    font-size: 7px;
+
+    font-weight: 800;
+
+    letter-spacing: .22em;
+}
+
+
+.group-copy strong {
+
+    font:
+        900 27px
+        "Barlow Condensed";
+
+    margin-top: 1px;
+}
+
+
+.group-count {
+
+    position: relative;
+
+    z-index: 2;
+
+    color:
+        #67676f;
+
+    font-size: 8px;
+
+    font-weight: 800;
+
+    letter-spacing: .13em;
+}
+
+
+.group-arrow {
+
+    position: relative;
+
+    z-index: 2;
+
+    color:
+        #55555d;
+
+    font-size: 22px;
+
+    transition:
+        .3s;
+}
+
+
+.group-button.active .group-arrow {
+
+    color:
+        var(--red);
+
+    transform:
+        translateX(3px);
+}
+
+
+/* =========================================
+   ENCABEZADO GRUPO
+========================================= */
+
+.group-heading {
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: space-between;
+
+    margin:
+        38px 0 15px;
+}
+
+
+.group-heading h2 {
+
+    margin:
+        5px 0 2px;
+
+    font:
+        900 43px
+        "Barlow Condensed";
+}
+
+
+.group-heading h2 b {
+
+    color:
+        var(--red);
+}
+
+
+.group-heading p:last-child {
+
+    color:
+        #64646b;
+
+    font-size: 9px;
+}
+
+
+.qualified-counter {
+
+    text-align: right;
+
+    border-right:
+        2px solid
+        var(--red);
+
+    padding-right: 12px;
+}
+
+
+.qualified-counter strong {
+
+    display: block;
+
+    font:
+        900 28px
+        "Barlow Condensed";
+}
+
+
+.qualified-counter span {
+
+    color:
+        var(--red);
+
+    font-size: 7px;
+
+    font-weight: 900;
+
+    letter-spacing: .18em;
+}
+
+
+/* =========================================
+   LIDER
+========================================= */
+
+.leader-card {
+
+    min-height: 150px;
+
+    display: flex;
+
+    align-items: center;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+
+        linear-gradient(
+            105deg,
+            rgba(48,12,15,.96),
+            rgba(18,18,22,.97) 65%
+        );
+
+    border:
+        1px solid
+        rgba(226,11,25,.42);
+
+    box-shadow:
+        0 18px 50px
+        rgba(0,0,0,.28);
+}
+
+
+.leader-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            rgba(226,11,25,.15),
+            transparent 60%
+        );
+
+    pointer-events: none;
+}
+
+
+.leader-rank {
+
+    width: 105px;
+
+    text-align: center;
+
+    font:
+        900 31px
+        "Barlow Condensed";
+
+    color:
+        var(--red);
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* =========================================
+   LOGO DEL LIDER
+========================================= */
+
+.leader-logo {
+
+    width: 82px;
+
+    height: 82px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            #303037 0%,
+            #17171d 62%,
+            #0c0c0e 100%
+        );
+
+    border:
+        2px solid
+        rgba(255,255,255,.18);
+
+    box-shadow:
+
+        0 0 35px
+        rgba(226,11,25,.16),
+
+        inset 0 0 18px
+        rgba(255,255,255,.03);
+
+    overflow: hidden;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+.leader-logo::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 5px;
+
+    border-radius: 50%;
+
+    border:
+        1px solid
+        rgba(255,255,255,.08);
+
+    pointer-events: none;
+
+    z-index: 3;
+}
+
+
+.leader-logo .team-logo-image {
+
+    width: 72%;
+
+    height: 72%;
+
+    object-fit: contain;
+
+    display: block;
+
+    position: relative;
+
+    z-index: 1;
+
+    filter:
+        drop-shadow(
+            0 5px 10px
+            rgba(0,0,0,.65)
+        );
+
+    transition:
+        transform .25s ease;
+}
+
+
+.leader-card:hover
+.leader-logo .team-logo-image {
+
+    transform:
+        scale(1.08);
+}
+
+
+.leader-info {
+
+    margin-left: 23px;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+.leader-info > span {
+
+    color:
+        #85858c;
+
+    font-size: 8px;
+
+    font-weight: 800;
+
+    letter-spacing: .24em;
+}
+
+
+.leader-info h2 {
+
+    margin:
+        3px 0 11px;
+
+    font:
+        900 34px
+        "Barlow Condensed";
+
+    letter-spacing: .04em;
+}
+
+
+.leader-stats {
+
+    display: flex;
+
+    gap: 25px;
+}
+
+
+.leader-stats span {
+
+    color:
+        #77777e;
+
+    font-size: 8px;
+
+    font-weight: 800;
+
+    letter-spacing: .15em;
+}
+
+
+.leader-stats b {
+
+    color:
+        white;
+
+    font-size: 15px;
+
+    margin-right: 4px;
+}
+
+
+.leader-crown {
+
+    margin-left:
+        auto;
+
+    margin-right: 50px;
+
+    color:
+        rgba(226,11,25,.35);
+
+    font-size: 70px;
+
+    transform:
+        rotate(12deg);
+}
+
+
+/* =========================================
+   TABLA
+========================================= */
+
+.table-panel {
+
+    margin-top: 28px;
+
+    border:
+        1px solid
+        var(--line);
+
+    background:
+        var(--panel);
+}
+
+
+.table-head {
+
+    min-height: 90px;
+
+    padding:
+        22px 24px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    border-bottom:
+        1px solid
+        var(--line);
+}
+
+
+.table-head h2 {
+
+    font:
+        900 34px
+        "Barlow Condensed";
+
+    margin-top: 2px;
+}
+
+
+.table-tools {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+
+.legend {
+
+    color:
+        #7c7c84;
+
+    font-size: 7px;
+
+    font-weight: 800;
+
+    letter-spacing: .14em;
+}
+
+
+.legend i {
+
+    display: inline-block;
+
+    width: 7px;
+
+    height: 7px;
+
+    background:
+        var(--red);
+
+    margin-right: 5px;
+}
+
+
+.legend.danger i {
+
+    background:
+        #3a3a40;
+}
+
+
+.standings-wrap {
+
+    padding:
+        10px 13px 15px;
+
+    overflow-x: auto;
+}
+
+
+.standings-head,
+.team-row {
+
+    display: grid;
+
+    grid-template-columns:
+
+        70px
+        minmax(240px, 1fr)
+        105px
+        105px
+        105px
+        105px;
+
+    align-items: center;
+
+    min-width: 800px;
+}
+
+
+.standings-head {
+
+    height: 36px;
+
+    color:
+        #5d5d64;
+
+    font-size: 8px;
+
+    font-weight: 800;
+
+    letter-spacing: .15em;
+
+    padding:
+        0 13px;
+}
+
+
+.team-row {
+
+    min-height: 63px;
+
+    margin:
+        5px 0;
+
+    padding:
+        0 13px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.055);
+
+    background:
+
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.025),
+            rgba(255,255,255,.01)
+        );
+
+    transition:
+        .2s;
+
+    animation:
+        rowIn .5s both;
+
+    position: relative;
+}
+
+
+.team-row.qualified {
+
+    border-left:
+        2px solid
+        var(--red);
+
+    background:
+
+        linear-gradient(
+            90deg,
+            rgba(226,11,25,.055),
+            rgba(255,255,255,.01)
+        );
+}
+
+
+.team-row.qualified::after {
+
+    content:
+        "FINAL";
+
+    position: absolute;
+
+    right: 13px;
+
+    top: 3px;
+
+    color:
+        rgba(226,11,25,.38);
+
+    font-size: 6px;
+
+    font-weight: 900;
+
+    letter-spacing: .2em;
+}
+
+
+.team-row:hover {
+
+    border-color:
+        rgba(226,11,25,.38);
+
+    transform:
+        translateX(3px);
+}
+
+
+.rank {
+
+    font:
+        900 21px
+        "Barlow Condensed";
+
+    color:
+        #8b8b92;
+}
+
+
+.qualified .rank {
+
+    color:
+        var(--red);
+}
+
+
+/* =========================================
+   EQUIPO
+========================================= */
+
+.team {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    min-width: 0;
+}
+
+
+/* =========================================
+   CONTENEDOR DEL LOGO
+========================================= */
+
+.team-logo {
+
+    width: 43px;
+
+    height: 43px;
+
+    flex:
+        0 0 43px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            #29292f 0%,
+            #15151a 65%,
+            #09090b 100%
+        );
+
+    border:
+        1px solid
+        rgba(255,255,255,.12);
+
+    overflow: hidden;
+
+    position: relative;
+
+    box-shadow:
+
+        inset 0 0 12px
+        rgba(255,255,255,.03),
+
+        0 4px 15px
+        rgba(0,0,0,.35);
+
+    transition:
+
+        transform .25s ease,
+
+        border-color .25s ease;
+}
+
+
+/* ANILLO */
+
+.team-logo::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 3px;
+
+    border-radius: 50%;
+
+    border:
+        1px solid
+        rgba(255,255,255,.055);
+
+    pointer-events: none;
+
+    z-index: 2;
+}
+
+
+/* =========================================
+   IMAGEN DEL LOGO
+========================================= */
+
+.team-logo-image {
+
+    width: 76%;
+
+    height: 76%;
+
+    object-fit: contain;
+
+    display: block;
+
+    position: relative;
+
+    z-index: 1;
+
+    filter:
+        drop-shadow(
+            0 3px 6px
+            rgba(0,0,0,.65)
+        );
+
+    transition:
+        transform .25s ease;
+}
+
+
+/* HOVER */
+
+.team-row:hover .team-logo {
+
+    transform:
+        scale(1.08);
+
+    border-color:
+        rgba(226,11,25,.55);
+}
+
+
+.team-row:hover
+.team-logo-image {
+
+    transform:
+        scale(1.08);
+}
+
+
+/* =========================================
+   NOMBRE
+========================================= */
+
+.team-name {
+
+    font:
+        800 17px
+        "Barlow Condensed";
+
+    letter-spacing: .04em;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+.team-tag {
+
+    display: block;
+
+    margin-top: 2px;
+
+    color:
+        #57575e;
+
+    font-size: 7px;
+
+    font-weight: 700;
+
+    letter-spacing: .12em;
+}
+
+
+/* =========================================
+   ESTADISTICAS
+========================================= */
+
+.stat {
+
+    font:
+        800 17px
+        "Barlow Condensed";
+
+    color:
+        #c6c6ca;
+}
+
+
+.stat.boo {
+
+    color:
+        var(--red);
+}
+
+
+.stat.points {
+
+    color:
+        white;
+
+    font-size: 21px;
+}
+
+
+/* =========================================
+   NOTA
+========================================= */
+
+.table-note {
+
+    color:
+        #505058;
+
+    padding:
+        0 24px 20px;
+
+    font-size: 9px;
+}
+
+
+.table-note strong {
+
+    color:
+        #888890;
+}
+
+
+/* =========================================
+   CAMINO FINAL
+========================================= */
+
+.qualification-track {
+
+    margin:
+        20px 0 70px;
+
+    padding: 20px;
+
+    border:
+        1px solid
+        var(--line);
+
+    background:
+        rgba(16,16,20,.7);
+}
+
+
+.track-title {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    color:
+        #66666e;
+
+    font-size: 8px;
+
+    font-weight: 800;
+
+    letter-spacing: .2em;
+}
+
+
+.track-title strong {
+
+    color:
+        var(--red);
+}
+
+
+.track {
+
+    display: grid;
+
+    grid-template-columns:
+
+        130px
+        1fr
+        90px
+        1fr
+        130px;
+
+    align-items: center;
+
+    gap: 14px;
+
+    margin-top: 18px;
+}
+
+
+.track-side b,
+.track-side span {
+
+    display: block;
+}
+
+
+.track-side b {
+
+    font:
+        900 20px
+        "Barlow Condensed";
+}
+
+
+.track-side span {
+
+    color:
+        #606067;
+
+    font-size: 7px;
+
+    letter-spacing: .14em;
+
+    font-weight: 800;
+}
+
+
+.track-side.right {
+
+    text-align: right;
+}
+
+
+.track-final {
+
+    height: 55px;
+
+    display: grid;
+
+    place-items: center;
+
+    border:
+        1px solid
+        rgba(226,11,25,.45);
+
+    background:
+        rgba(226,11,25,.08);
+
+    color:
+        var(--red);
+
+    font:
+        900 20px
+        "Barlow Condensed";
+
+    letter-spacing: .1em;
+}
+
+
+.track-line {
+
+    height: 2px;
+
+    position: relative;
+
+    background:
+        #2b2b31;
+}
+
+
+.line-fill {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            var(--red),
+            rgba(226,11,25,.12)
+        );
+}
+
+
+.track-line.reverse .line-fill {
+
+    background:
+
+        linear-gradient(
+            90deg,
+            rgba(226,11,25,.12),
+            var(--red)
+        );
+}
+
+
+.track-dot {
+
+    position: absolute;
+
+    width: 8px;
+
+    height: 8px;
+
+    top: -3px;
+
+    border-radius: 50%;
+
+    background:
+        var(--red);
+
+    box-shadow:
+        0 0 9px
+        rgba(226,11,25,.5);
+}
+
+
+.track-dot.d1 {
+    left: 25%;
+}
+
+
+.track-dot.d2 {
+    left: 50%;
+}
+
+
+.track-dot.d3 {
+    left: 75%;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+
+    width:
+        min(
+            1200px,
+            calc(100% - 44px)
+        );
+
+    margin:
+        auto;
+
+    padding:
+        20px 0 30px;
+
+    border-top:
+        1px solid
+        var(--line);
+
+    display: flex;
+
+    justify-content: space-between;
+
+    color:
+        #55555d;
+
+    font-size: 8px;
+
+    font-weight: 800;
+
+    letter-spacing: .16em;
+}
+
+
+.footer a {
+
+    color:
+        #888890;
+}
+
+
+/* =========================================
+   ANIMACION
+========================================= */
+
+@keyframes rowIn {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(8px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .topbar {
+
+        gap: 18px;
+    }
+
+
+    nav {
+
+        display: none;
+    }
+
+
+    .group-selector {
+
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .track {
+
+        grid-template-columns:
+
+            90px
+            1fr
+            75px
+            1fr
+            90px;
+    }
+
+}
+
+
+/* =========================================
+   MOVIL
+========================================= */
+
+@media (max-width: 650px) {
+
+    .topbar,
+    .container,
+    .footer {
+
+        width:
+            calc(100% - 28px);
+    }
+
+
+    .topbar {
+
+        height: 72px;
+    }
+
+
+    .live-badge {
+
+        display: none;
+    }
+
+
+    .title-section {
+
+        min-height: 175px;
+
+        align-items:
+            flex-start;
+
+        padding-top: 30px;
+    }
+
+
+    .title-section h1 {
+
+        font-size: 55px;
+    }
+
+
+    .round-box {
+
+        min-width: 82px;
+
+        padding: 10px;
+    }
+
+
+    .round-box strong {
+
+        font-size: 40px;
+    }
+
+
+    .subtitle {
+
+        max-width: 300px;
+
+        line-height: 1.6;
+    }
+
+
+    .format-banner {
+
+        gap: 12px;
+
+        padding: 14px;
+    }
+
+
+    .format-number {
+
+        font-size: 48px;
+
+        padding-right: 13px;
+    }
+
+
+    .format-copy h2 {
+
+        font-size: 24px;
+    }
+
+
+    .format-copy p {
+
+        font-size: 8px;
+    }
+
+
+    .qualification-badge {
+
+        padding-left: 12px;
+    }
+
+
+    .qualification-badge strong {
+
+        font-size: 25px;
+    }
+
+
+    .group-button {
+
+        grid-template-columns:
+
+            48px
+            1fr
+            auto
+            25px;
+
+        min-height: 78px;
+
+        padding:
+            10px 13px;
+
+        gap: 10px;
+    }
+
+
+    .group-number {
+
+        width: 42px;
+
+        height: 42px;
+
+        font-size: 27px;
+    }
+
+
+    .group-copy strong {
+
+        font-size: 24px;
+    }
+
+
+    .group-count {
+
+        font-size: 7px;
+    }
+
+
+    .group-heading {
+
+        align-items:
+            flex-start;
+    }
+
+
+    .qualified-counter {
+
+        display: none;
+    }
+
+
+    /* LOGO DEL LIDER EN MOVIL */
+
+    .leader-card {
+
+        min-height: 135px;
+    }
+
+
+    .leader-rank {
+
+        width: 48px;
+
+        font-size: 20px;
+    }
+
+
+    .leader-logo {
+
+        width: 58px;
+
+        height: 58px;
+    }
+
+
+    .leader-logo .team-logo-image {
+
+        width: 74%;
+
+        height: 74%;
+    }
+
+
+    .leader-info {
+
+        margin-left: 11px;
+    }
+
+
+    .leader-info h2 {
+
+        font-size: 24px;
+    }
+
+
+    .leader-stats {
+
+        gap: 9px;
+    }
+
+
+    .leader-stats span {
+
+        font-size: 6px;
+    }
+
+
+    .leader-crown {
+
+        display: none;
+    }
+
+
+    .table-head {
+
+        align-items:
+            flex-start;
+
+        flex-direction:
+            column;
+
+        gap: 12px;
+    }
+
+
+    /* LOGO DE EQUIPO EN MOVIL */
+
+    .team-logo {
+
+        width: 40px;
+
+        height: 40px;
+
+        flex-basis: 40px;
+    }
+
+
+    .team-logo-image {
+
+        width: 76%;
+
+        height: 76%;
+    }
+
+
+    .track {
+
+        grid-template-columns:
+
+            65px
+            1fr
+            55px
+            1fr
+            65px;
+
+        gap: 7px;
+    }
+
+
+    .track-side b {
+
+        font-size: 15px;
+    }
+
+
+    .track-final {
+
+        height: 45px;
+
+        font-size: 15px;
+    }
+
+
+    .footer {
+
+        flex-wrap: wrap;
+
+        gap: 10px;
+    }
+
+}
