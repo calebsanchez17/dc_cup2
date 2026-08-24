@@ -10,7 +10,7 @@ const groups = {
 
         ["VOID ESPORTS", "void", 0, 8, 27, 58],
 
-        ["LEVELING UP ESPORT", "up1", 1, 8, 82, 139],
+        ["LEVELING UP ESPORT", "up2", 1, 8, 82, 139],
 
         ["SHADOW GAMING", "sha", 0, 8, 26, 55],
 
@@ -37,7 +37,7 @@ const groups = {
 
         ["DC ESPORT RED", "red", 1, 8, 77, 118],
 
-        ["LEVELING UP BLACK", "up2", 0, 8, 73, 114],
+        ["LEVELING UP BLACK", "up1", 0, 8, 73, 114],
 
         ["F⊥ RANK", "ft", 0, 8, 44, 77],
 
